@@ -1,0 +1,5 @@
+split,images,annotations,actual_percent
+train,2212,4448,70.16
+val,470,871,14.91
+test,471,984,14.94
+total,3153,6303,100.00

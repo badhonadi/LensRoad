@@ -1,0 +1,31 @@
+﻿Image_ID,Filename,Audit_Group,Crack_Probability,Existing_Annotations,Crack_Actually_Present,Missing_Crack_Annotation,Reviewer_Notes
+2521,IMG_20260501_170957_jpg.rf.4a99f2983f66fd35c95b1efe41e14d23.jpg,Group_A_Damaged_Asphalt,0.2434,Damaged_Asphalt,NO,NO,Rough damaged asphalt texture; no distinct crack line is visible.
+2470,IMG_20251210_140148_jpg.rf.2cc5e5ad81e236353103cc90c3ebcf80.jpg,Group_A_Damaged_Asphalt,0.1423,Damaged_Asphalt,NO,NO,Irregular damaged surface patch; no separate crack is visible.
+1555,14_jpg.rf.94d8ecd72f7987ac2b36a1b775d23f99.jpg,Group_A_Damaged_Asphalt,0.8092,Damaged_Asphalt,YES,YES,"A long, irregular linear crack-like feature is visible; no crack label is present in the existing annotations."
+1342,IMG_20260501_171008_jpg.rf.f1038d285a597c78bea013bc5f0d22a8.jpg,Group_A_Damaged_Asphalt,0.1475,Damaged_Asphalt,NO,NO,"Rough damaged asphalt patches; visible outlines follow patch boundaries, not a clear crack."
+2450,Copy-of-33_jpg.rf.479d366f3f40b1693468c0d5a42eaf38.jpg,Group_A_Damaged_Asphalt,0.3287,Damaged_Asphalt,YES,YES,A narrow irregular crack is visible; existing annotations list only Damaged_Asphalt.
+2586,8_jpg.rf.47f2541904b9fe4905a1c997a1ce969a.jpg,Group_A_Damaged_Asphalt,0.4733,Damaged_Asphalt,YES,YES,An elongated narrow linear defect is visible and is consistent with a crack; no crack label is present.
+3087,IMG-20251211-WA0092_jpg.rf.72c2979a606686441474900f95767df8.jpg,Group_A_Damaged_Asphalt,0.1442,Damaged_Asphalt,NO,NO,Large rough damaged-asphalt area; no distinct crack line is evident.
+760,IMG-20251211-WA0150_jpg.rf.e50c9a4c1cf1fb93ee83d53bfe1caff1.jpg,Group_A_Damaged_Asphalt,0.1456,Damaged_Asphalt,NO,NO,Elongated surface defect appears to be a damaged patch; no definite crack is visible.
+2526,57_jpg.rf.ff67598ba5de2495ed7333eb7a598b9a.jpg,Group_A_Damaged_Asphalt,0.1862,"Damaged_Asphalt, Potholes, Water_Filled_Potholes",NO,NO,Visible defects appear to be damaged or pothole areas; no definite crack line is confirmed.
+1185,58_jpg.rf.a4d1b0bf15d6a83f06a06a44a31a0f06.jpg,Group_A_Damaged_Asphalt,0.1851,Damaged_Asphalt,NO,NO,Irregular damaged patch; no clear crack line is visible.
+1864,80_jpg.rf.b40be0dd971103919c2faeff2405ca7b.jpg,Group_B_Potholes,0.1656,Potholes,NO,NO,Several pothole-like defects are visible; no distinct crack is evident.
+1750,IMG_20260501_171253-1-_jpg.rf.43b1daeeb9f8ffb979f27cfcff41c751.jpg,Group_B_Potholes,0.3462,Potholes,NO,NO,Large pothole or damaged area; no separate crack line is visible.
+953,122_jpg.rf.1ceb4aa48d7b3dd8c059cc25ade8c5f4.jpg,Group_B_Potholes,0.4452,Potholes,YES,YES,Multiple thin interconnected cracks are visible across the road; existing annotations list only Potholes.
+980,1_jpg.rf.4897d3907f14e7341369082414b5da1c.jpg,Group_B_Potholes,0.2276,Potholes,NO,NO,Small isolated pothole-like defects on otherwise smooth pavement; no crack is visible.
+3061,97_jpg.rf.a5aeaf3adb7fd1b02fcc76467d1495b3.jpg,Group_B_Potholes,0.1718,Potholes,NO,NO,Small surface defect with tree shadows; no definite crack is visible.
+588,IMG_20251210_140645_jpg.rf.39c6cdfb5ed7ae96fee1fd1d38eb77c7.jpg,Group_B_Potholes,0.1549,Potholes,UNCERTAIN,UNCERTAIN,Branching fissure-like lines are visible within the damaged area; no crack label is present.
+768,IMG-20251121-WA0147_jpg.rf.6bf49ff4e41c519f9e64255ef7225865.jpg,Group_B_Potholes,0.2064,Potholes,NO,NO,Large broken pothole-like road patch; no distinct crack outside the damaged area is visible.
+1513,Copy-of-10_jpg.rf.d8cc2d79b00c9856cde8df426ad6cbca.jpg,Group_B_Potholes,0.3383,Potholes,NO,NO,Small isolated pothole-like defect between lane markings; no crack is visible.
+2083,86_jpg.rf.f948a3081cec2825c1cfa3606a2315f1.jpg,Group_B_Potholes,0.2935,Potholes,NO,NO,Single rounded pothole-like defect; no distinct crack is visible.
+1347,77_jpg.rf.4e0634bbec89e1a8ff75f372fbe9a96d.jpg,Group_B_Potholes,0.3303,Potholes,NO,NO,Elongated road-surface defect near the edge; no clear crack line is visible.
+3052,IMG-20251121-WA0224_jpg.rf.184e83b7d4009c27297b656a940d0850.jpg,Group_C_Water_Filled_Only,0.1736,Water_Filled_Potholes,NO,NO,Water-filled depression or pothole; no separate crack is visible.
+648,IMG_20260501_173111_jpg.rf.f365ae06627724358f69c5187647f0b5.jpg,Group_C_Water_Filled_Only,0.1934,Water_Filled_Potholes,NO,NO,"Large elongated water-filled defect; irregular boundary is the water or pothole edge, not a distinct crack."
+915,47_jpg.rf.e7caf3f72b0f80a87c62dae1abb3feaa.jpg,Group_C_Water_Filled_Only,0.1863,Water_Filled_Potholes,NO,NO,Water-filled pothole-like depression; no distinct crack is visible.
+779,Copy-of-1756039689467_jpg.rf.8c1cf10c05a0fe31fce5c6e8c2596f6c.jpg,Group_C_Water_Filled_Only,0.2284,Water_Filled_Potholes,NO,NO,Water-filled damaged area with irregular edges; no separate crack line is visible.
+2639,IMG_20260501_174842_jpg.rf.ecd02ebf77e315e2d24963882aa2b7f3.jpg,Group_C_Water_Filled_Only,0.1595,Water_Filled_Potholes,NO,NO,Elongated water-filled depression; no separate crack is visible.
+1913,1_jpg.rf.f27431b105d30da45e5a81292b5486cd.jpg,Group_C_Water_Filled_Only,0.2833,Water_Filled_Potholes,NO,NO,Water-filled pothole-like area in the roadway; no clear crack line is visible.
+1618,IMG_20260501_174010_jpg.rf.fde681f70d191c22a499caacfe01c085.jpg,Group_C_Water_Filled_Only,0.1434,Water_Filled_Potholes,NO,NO,Small water-filled depression near the road edge; no distinct crack is visible.
+384,Copy-of-1756039688372_jpg.rf.3b0a92518e1d7e59c3f640f4dbb5f524.jpg,Group_C_Water_Filled_Only,0.1818,Water_Filled_Potholes,NO,NO,Water-filled damaged area with an irregular boundary; no separate crack is evident.
+2461,5_jpg.rf.2af62414497bc03149812383e43251d6.jpg,Group_C_Water_Filled_Only,0.2327,Water_Filled_Potholes,NO,NO,Water-filled pothole-like area; no distinct crack is visible.
+1126,IMG_20260501_180442_jpg.rf.4997851016dbfccf1f944502e7b43a6f.jpg,Group_C_Water_Filled_Only,0.2805,Water_Filled_Potholes,NO,NO,"Long water-filled or damaged region; the visible outline follows the pooled-water boundary, with no separate crack."

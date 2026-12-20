@@ -1,0 +1,7 @@
+batch,rank_start,rank_end,candidate_pool,reviewed,missing_label_yes,missing_label_no,uncertain,notes_present
+rank_1_30,1,30,522,30,0,21,9,30
+rank_31_60,31,60,522,30,5,18,7,30
+rank_61_90,61,90,522,30,8,13,9,30
+rank_91_120,91,120,522,30,4,20,6,30
+rank_121_150,121,150,522,30,7,16,7,30
+TOTAL,1,150,522,150,24,88,38,150

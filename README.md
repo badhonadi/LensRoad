@@ -1,7 +1,13 @@
 # LensRoad
+### AI-Powered Road Damage Assessment and Smart Civic Complaint Routing System
 
-LensRoad is a multi-label image classification project for identifying road
-damage. Each image can have more than one of the following labels:
+LensRoad's goal is to support road-damage assessment and smart civic complaint routing. The currently implemented repository is the image-classification and research pipeline; backend/frontend complaint routing is planned and is not yet implemented.
+
+The classifier identifies different types of road damage from images. A single image may contain multiple damage categories, allowing more than one type of road damage to be detected simultaneously.
+
+## Supported Damage Categories
+
+The model identifies five road damage categories:
 
 - Cracks
 - Damaged_Asphalt
@@ -9,64 +15,276 @@ damage. Each image can have more than one of the following labels:
 - Water_Filled_Potholes
 - Open_Manhole
 
-## Current implementation
+## Current Implementation
 
-MobileNetV2 is the model currently implemented. It uses a pretrained
-MobileNetV2 backbone with frozen feature layers and a five-output classifier.
-Training uses `BCEWithLogitsLoss`; the current model configuration runs on the
-CPU.
+MobileNetV2 is the currently implemented deep learning model. It uses an ImageNet-pretrained MobileNetV2 backbone with frozen feature extraction layers and a trainable five-output classification head.
 
-ResNet50, EfficientNetB0, and DenseNet121 are planned future model
-implementations and are not currently available in the training code.
+The project uses:
 
-## Dataset workflow
+- **Framework:** PyTorch
+- **Model:** MobileNetV2
+- **Learning approach:** Transfer Learning
+- **Classification type:** Multi-label classification
+- **Loss function:** `BCEWithLogitsLoss`
+- **Optimizer:** Adam
+- **Input image size:** 224 × 224
+- **Training device:** CPU
+- **Training duration:** 5 epochs
 
-The dataset is expected in COCO annotation format. Place the training images
-and `_annotations.coco.json` under `dataset/train/`. If the known duplicate
-image is present, `clean_duplicate.py` can write a cleaned annotation file
-without changing the original. The splitting script expects that cleaned file
-at `dataset/train/_annotations.coco.cleaned.json`.
+Since this is a multi-label classification task, the model uses independent sigmoid outputs rather than softmax.
 
-Run `split_dataset.py` to create `dataset_split/train/`, `dataset_split/val/`,
-and `dataset_split/test/`. It uses iterative multi-label stratification to
-create a 70% training, 15% validation, and 15% test split, and writes a COCO
-annotation file for each split. The script checks that image IDs do not overlap
-and that all images are included.
+ResNet50, EfficientNetB0, and DenseNet121 are planned future model implementations. They are not currently available in the training code.
 
-## Installation
+## Project Status
 
-Use Python 3 and install the project dependencies:
+### Completed
 
-```bash
-python -m pip install -r requirements.txt
+- COCO-format dataset preparation, class reporting, and a script for removing the configured duplicate image annotation while preserving the original annotation file.
+- Iterative multi-label stratified train/validation/test split (target ratio 70:15:15); the current local split contains 2,212 train, 470 validation, and 471 test images.
+- MobileNetV2 transfer learning with a frozen pretrained feature backbone, a five-output classifier, sigmoid probabilities, and `BCEWithLogitsLoss`.
+- Five-epoch training with the best checkpoint selected by validation loss.
+- Validation-based per-class F1 threshold tuning and test-set evaluation.
+- One-vs-rest confusion-matrix analysis and its current visualization.
+
+### Ongoing
+
+- Manual review of training-set crack candidates. **150 of 522 candidates have been reviewed; 372 remain.** Reviewed decisions and notes are retained in separate rank-batch CSVs. Candidate predictions are not treated as confirmed annotation errors until reviewed.
+
+### Planned
+
+- Finish the manual audit and correct annotations where reviewers confirm missing labels.
+- Retrain and reevaluate the classifier using corrected annotations.
+- Implement segmentation-based damage-area estimation.
+- Build backend/frontend integration for civic complaint routing and complete system testing.
+- Compare MobileNetV2 with planned ResNet50, EfficientNetB0, and DenseNet121 implementations.
+
+## Dataset Workflow
+
+The dataset is expected in COCO annotation format.
+
+Place the training images and `_annotations.coco.json` inside:
+
+```text
+dataset/
+└── train/
+    ├── images...
+    └── _annotations.coco.json
 ```
 
-## Training and evaluation
+### 1. Dataset Cleaning
 
-If the configured duplicate image is present in the source dataset, clean its
-annotation record first:
+The `clean_duplicate.py` script identifies the configured duplicate image and creates a cleaned annotation file without modifying the original annotation file.
 
 ```bash
 python clean_duplicate.py
 ```
 
-Then, from the project root, split the dataset, train the model, tune class
-thresholds, and evaluate:
+The cleaned annotation file is saved as:
+
+```text
+dataset/train/_annotations.coco.cleaned.json
+```
+
+### 2. Dataset Splitting
+
+Run `split_dataset.py` to divide the cleaned dataset into training, validation, and testing sets.
+
+The script uses iterative multi-label stratification to preserve class distributions across the splits.
+
+**Split ratio:**
+
+| Split | Percentage |
+|---|---:|
+| Training | 70% |
+| Validation | 15% |
+| Testing | 15% |
+
+The script creates the following structure:
+
+```text
+dataset_split/
+├── train/
+├── val/
+└── test/
+```
+
+Each split contains its corresponding images and COCO annotation file.
+
+The splitting process also checks image ID overlap and verifies that all images are accounted for.
+
+The current local split summary is recorded in [results/dataset_preparation/dataset_split_summary.csv](results/dataset_preparation/dataset_split_summary.csv). The raw dataset and split image folders are not tracked in Git.
+
+## Installation
+
+Make sure Python 3 is installed.
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Training and Evaluation
+
+Run the following commands from the project root directory.
+
+### Step 1: Clean the Dataset
+
+If the configured duplicate image is present:
+
+```bash
+python clean_duplicate.py
+```
+
+### Step 2: Split the Dataset
 
 ```bash
 python split_dataset.py
+```
+
+### Step 3: Train the Model
+
+```bash
 python train.py
+```
+
+The training script selects the best checkpoint based on validation loss and saves it to:
+
+```text
+checkpoints/best_mobilenetv2.pth
+```
+
+### Step 4: Tune Classification Thresholds
+
+```bash
 python tune_thresholds.py
+```
+
+This script finds a separate F1-based classification threshold for each class using the validation set.
+
+The thresholds are saved to:
+
+```text
+checkpoints/best_thresholds.npy
+```
+
+### Step 5: Evaluate the Model
+
+```bash
 python evaluate.py
 ```
 
-Training selects the best validation-loss checkpoint and saves it to
-`checkpoints/best_mobilenetv2.pth`. `tune_thresholds.py` uses the validation
-split to find a separate F1-based threshold for each class and saves the
-thresholds to `checkpoints/best_thresholds.npy`. `evaluate.py` loads both files
-and reports per-class precision, recall, and F1, along with micro/macro
-averages, exact-match accuracy, and test loss.
+The evaluation script loads the trained checkpoint and tuned thresholds and reports:
 
-The dataset and trained model checkpoints are not included in the repository.
-Provide the dataset locally; training creates the checkpoint and threshold
-files under `checkpoints/`.
+- Per-class Precision, Recall, and F1-score
+- Micro-average Precision, Recall, and F1-score
+- Macro-average Precision, Recall, and F1-score
+- Exact-match accuracy
+- Test loss
+
+## Current Model Performance
+
+The following results were produced by running the current `evaluate.py` against the local 471-image test split and the saved MobileNetV2 checkpoint. Thresholds were selected on the validation split. The captured report is available at [results/evaluation/test_evaluation.md](results/evaluation/test_evaluation.md).
+
+| Class | Threshold | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|---:|
+| Cracks | 0.14 | 31.03% | 77.78% | 44.37% | 81 |
+| Damaged_Asphalt | 0.33 | 53.23% | 85.94% | 65.74% | 192 |
+| Potholes | 0.32 | 44.16% | 67.55% | 53.40% | 151 |
+| Water_Filled_Potholes | 0.26 | 65.69% | 77.59% | 71.15% | 116 |
+| Open_Manhole | 0.11 | 82.35% | 73.68% | 77.78% | 19 |
+
+| Aggregate metric | Test result |
+|---|---:|
+| Macro Precision | 55.29% |
+| Macro Recall | 76.51% |
+| Macro F1-score | 62.49% |
+| Micro Precision | 48.33% |
+| Micro Recall | 77.64% |
+| Micro F1-score | 59.57% |
+| Exact-match Accuracy | 23.99% |
+| Test Loss | 0.3861 |
+
+These results describe the current experiment and may change after annotation correction, retraining, or dataset updates.
+
+## Confusion Matrix Analysis
+
+The project includes a `confusion_matrix.py` script to evaluate class-wise prediction behavior using one-vs-rest confusion matrices.
+
+Run:
+
+```bash
+python confusion_matrix.py
+```
+
+The generated confusion matrix visualization is saved under:
+
+```text
+results/confusion_matrices.png
+```
+
+The checked-in [confusion matrix image](results/confusion_matrices.png) was generated after the current checkpoint and tuned thresholds were saved.
+
+## Annotation Audit
+
+A training annotation audit workflow identifies candidate images that may have damage labels missing from their existing annotations. The initial candidate file contains 522 rows; only reviewed rank batches are published as completed review evidence.
+
+The five reviewed batches contain 150 unique candidates in total: 24 marked YES, 88 marked NO, and 38 marked UNCERTAIN for `Missing_Crack_Annotation`. The remaining 372 candidates are still awaiting review. Each reviewed CSV preserves the original review decisions and `Reviewer_Notes`.
+
+The reviewed training batches and their generated count summary are maintained under:
+
+```text
+results/training_annotation_audit/
+```
+
+The full 522-row candidate file is not included as completed review evidence because 492 rows are unreviewed. A separate 30-row manual audit is retained at `results/manual_audit/manual_audit.csv`; it is not part of the 150/522 training-candidate count.
+
+## Project Structure
+
+```text
+LensRoad/
+├── dataset/
+├── dataset_split/
+├── checkpoints/
+├── data_loader.py
+├── clean_duplicate.py
+├── split_dataset.py
+├── model.py
+├── train.py
+├── tune_thresholds.py
+├── evaluate.py
+├── confusion_matrix.py
+├── training_annotation_audit.py
+├── training_annotation_audit_rank31_60.py
+├── training_annotation_audit_rank61_90.py
+├── training_annotation_audit_rank91_120.py
+├── training_annotation_audit_rank121_150.py
+├── class_report.csv
+├── duplicate_report.csv
+├── results/
+│   ├── confusion_matrices.png
+│   ├── dataset_preparation/dataset_split_summary.csv
+│   ├── evaluation/test_evaluation.md
+│   └── training_annotation_audit/
+│       ├── audit_summary.csv
+│       └── training_audit_rank*_*.csv
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Current Limitations and Future Work
+
+- The current implementation uses MobileNetV2 only.
+- ResNet50, EfficientNetB0, and DenseNet121 are planned for future comparison.
+- The current model performs image-level multi-label classification; it does not generate pixel-level damage segmentation masks.
+- Annotation correction and retraining are pending completion of manual review.
+- Segmentation-based area estimation, backend/frontend civic routing integration, and system testing are not yet implemented.
+
+## Repository Notes
+
+The raw dataset, `dataset_split/` image folders, virtual environment, and trained model checkpoints are not included in the repository. Generated contact sheets and intermediate visualizations are also excluded; the final confusion-matrix figure and audit/evaluation CSV/Markdown evidence are retained.
+
+Users must provide the dataset locally and run the training workflow to generate the checkpoint and threshold files.
+
+For reproducibility, use the same dataset structure and follow the commands described above.

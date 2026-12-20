@@ -1,0 +1,31 @@
+Rank,Image_ID,Filename,Crack_Probability,Existing_Annotations,Crack_Actually_Present,Missing_Crack_Annotation,Reviewer_Notes
+1,834,155_jpg.rf.dbceab6420dbcb3f30ee46834b7fe418.jpg,0.8762,Damaged_Asphalt,NO,NO,Visible marked areas are small surface-damage patches; no clear crack.
+2,233,IMG_20260501_173030_jpg.rf.905cd822499c46c2a3a119140bbcd35f.jpg,0.8604,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,A long jagged separation is visible along the pavement edge; no Crack annotation is listed.
+3,2175,197_jpg.rf.6fbdb0f69dac3757e583e8de6ce5b718.jpg,0.8589,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,"Possible crack-like feature, not confidently confirmed"
+4,1312,171_jpg.rf.7f39d566f641dffcca695d56869c3400.jpg,0.8452,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,"Narrow irregular marks are visible, but the image does not clearly distinguish cracks from surface wear."
+5,1969,IMG_20260501_173030_jpg.rf.0ae6d2cb7cb191a69e6161cdba0cdbfc.jpg,0.839,Damaged_Asphalt,NO,NO,"Rough and broken pavement edge is visible, but no distinct crack can be confirmed."
+6,2518,169_jpg.rf.31a87558b54698bebd1fff9a4915cc7a.jpg,0.8081,Damaged_Asphalt,NO,NO,Marked areas appear to be isolated surface-damage spots rather than cracks.
+7,36,194_jpg.rf.df61ba7b7b2f6505db3168df6e12e193.jpg,0.8059,Damaged_Asphalt,NO,NO,Marked regions look like localized damaged patches; no clear linear crack is visible.
+8,2971,54_jpg.rf.ac79305149b38241bf1dd94e61eae64a.jpg,0.8044,Damaged_Asphalt,NO,NO,"The outlined areas appear to be surface patches, not distinct cracks."
+9,932,169_jpg.rf.0c1f0165067ea666750631146111c721.jpg,0.7862,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,"One narrow feature may be a crack, but the image is not clear enough to confirm."
+10,1317,44_jpg.rf.03a1fdcd8d657a13d9eb39cf07763a43.jpg,0.7521,Damaged_Asphalt,NO,NO,Outlined regions appear to be irregular damaged spots; no clear crack is visible.
+11,1286,147_jpg.rf.72c76139a1913ecf374cf7d0babcfdbc.jpg,0.7394,Damaged_Asphalt,NO,NO,"The marked region is a localized rough patch, not a clearly visible crack."
+12,2481,172_jpg.rf.52e9e05bf625174cba4c89ac774077a5.jpg,0.7383,"Damaged_Asphalt, Potholes",UNCERTAIN,UNCERTAIN,Several small damaged areas are visible; the narrow feature could be a crack but is not conclusive.
+13,227,197_jpg.rf.41715fc858dc38e09d3ead9a67e017b6.jpg,0.7377,Damaged_Asphalt,NO,NO,The outlined feature appears to be a small surface defect rather than a crack.
+14,2817,IMG_20260501_195139_jpg.rf.d404e93bfd0e9344ffc78f9035a5ab77.jpg,0.6873,Potholes,UNCERTAIN,UNCERTAIN,"Possible crack-like feature, not confidently confirmed"
+15,1307,IMG_20260501_195139_jpg.rf.d28e75610f13ad16de6ed9ec902a86f7.jpg,0.6722,Potholes,UNCERTAIN,UNCERTAIN,"Possible crack-like feature, not confidently confirmed"
+16,787,155_jpg.rf.b6a5657dd7a3eb0d23221ddb3e4af13b.jpg,0.6682,Damaged_Asphalt,NO,NO,"Outlined regions look like isolated surface-damage spots, not a definite crack."
+17,2825,118_jpg.rf.505d0d90a7c12b980bef546212403d26.jpg,0.6574,Damaged_Asphalt,NO,NO,The large outlined area appears to be a damaged surface patch; no distinct crack is visible.
+18,1064,166_jpg.rf.8cf872741abc543ef34213353afaebcc.jpg,0.6516,Potholes,NO,NO,The small outlined marks appear to be pothole-like spots; no clear crack is visible.
+19,3065,IMG_20250826_083026_jpg.rf.bfe8495f759b6711620d75a056b56cde.jpg,0.6389,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,A narrow irregular linear break is visible near the lower-left area; no Crack annotation is listed.
+20,2155,152_jpg.rf.a17a3469d2b0e2770828c80ed52679b8.jpg,0.6384,"Damaged_Asphalt, Potholes",NO,NO,"The main outlined region appears to be a localized damaged patch, not a clear crack."
+21,692,59_jpg.rf.3cbb78b256923b96748efc3073e4ad26.jpg,0.6184,Damaged_Asphalt,NO,NO,The outlined area looks like a rough damaged patch; no distinct crack is visible.
+22,139,154_jpg.rf.ec0495a7a3c2342bc68a99cee9000ce5.jpg,0.6025,"Damaged_Asphalt, Potholes",NO,NO,"The small outlined spots appear to be isolated surface defects, not cracks."
+23,716,69_jpg.rf.8608b36629b02a7399fc76c5591755cf.jpg,0.5905,Damaged_Asphalt,NO,NO,The outlined regions appear to be rough patches near the road edge; no clear crack is visible.
+24,1067,159_jpg.rf.f3d22b784027115136833330d7809d95.jpg,0.59,Damaged_Asphalt,NO,NO,The three small outlined spots appear to be surface defects rather than cracks.
+25,2449,69_jpg.rf.a05f05af356f84b4f2784c650ee9f9ba.jpg,0.5855,Damaged_Asphalt,NO,NO,The outlined regions look like isolated damaged patches; no clear crack is visible.
+26,906,189_jpg.rf.e1ae94b06ee6cf36600e55fac43c03a5.jpg,0.582,Damaged_Asphalt,NO,NO,The large outlined region appears to be a damaged patch; no distinct crack is visible.
+27,2494,29_jpg.rf.b4f02bd93d318c67da77f5dd680484a4.jpg,0.5717,Damaged_Asphalt,NO,NO,"The outlined areas appear to be small surface-damage patches, not clear cracks."
+28,1769,211_jpg.rf.b249c95c2ac42e1ce33625da27ddbe7a.jpg,0.5601,Damaged_Asphalt,NO,NO,The large and small outlined regions look like damaged patches; no definite crack is visible.
+29,2117,IMG_20250826_083045_jpg.rf.d358b77a6b8d0df828933a12022ca653.jpg,0.5496,"Damaged_Asphalt, Potholes",NO,NO,The outlined regions appear to be a pothole-like patch and a narrow surface mark; no clear crack is confirmed.
+30,2200,IMG-20251211-WA0172_jpg.rf.5a0c2d9d35d61bf76816b1cc0906d87d.jpg,0.5381,"Damaged_Asphalt, Potholes",UNCERTAIN,UNCERTAIN,"A broad irregular damaged area is visible, but it is unclear whether it represents a crack or a damaged patch."

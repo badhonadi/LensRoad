@@ -2,6 +2,15 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyc
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+*.log
 
 # Virtual environments
 venv/
@@ -18,7 +27,7 @@ build/
 dist/
 *.egg-info/
 
-# TensorFlow / Keras / Model checkpoints & saved models
+# Model checkpoints and saved models
 checkpoints/
 saved_models/
 *.h5
@@ -35,6 +44,14 @@ logs/
 # Datasets
 dataset/
 dataset_split/
+
+# Generated review visuals (keep CSV evidence and final evaluation figures)
+results/**/training_audit_contact_sheet*.png
+results/manual_audit/Group_*.png
+results/false_positives/*_fp.png
+results/annotation_check/*.png
+results/**/tmp*.png
+results/**/*_preview.png
 
 # IDE / OS
 .vscode/
