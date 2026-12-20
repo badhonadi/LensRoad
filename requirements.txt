@@ -7,3 +7,6 @@ scikit-learn
 opencv-python
 Pillow
 jupyter
+
+# 0112410116: pinned classification dependencies; see RetinaNet/requirements.txt separately
+-r requirements-densenet.txt

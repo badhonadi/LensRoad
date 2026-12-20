@@ -1,0 +1,45 @@
+{
+  "local": {
+    "map50": 0.2818514985752317,
+    "map50_95": 0.16530806727185848,
+    "precision": 0.2147887323943662,
+    "recall": 0.2961165048543689
+  },
+  "kaggle": {
+    "map50": 0.28185146386657955,
+    "map50_95": 0.16530806370685708,
+    "precision": 0.2147887323943662,
+    "recall": 0.2961165048543689,
+    "ms_per_image": 75.63781020897856
+  },
+  "delta": {
+    "map50": 3.470865211907537e-08,
+    "map50_95": 3.5650014051924472e-09,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "tp": 183,
+  "fp": 669,
+  "fn": 435,
+  "fp_images": 255,
+  "fp_types": {
+    "partial overlap": 306,
+    "wrong class": 103,
+    "low overlap": 251,
+    "duplicate": 9
+  },
+  "wrong_classes": {
+    "Damaged_Asphalt -> Cracks": 4,
+    "Potholes -> Cracks": 2,
+    "Cracks -> Damaged_Asphalt": 6,
+    "Potholes -> Damaged_Asphalt": 41,
+    "Water_Filled_Potholes -> Damaged_Asphalt": 6,
+    "Potholes -> Open_Manhole": 3,
+    "Water_Filled_Potholes -> Open_Manhole": 7,
+    "Damaged_Asphalt -> Potholes": 23,
+    "Water_Filled_Potholes -> Potholes": 3,
+    "Damaged_Asphalt -> Water_Filled_Potholes": 6,
+    "Potholes -> Water_Filled_Potholes": 2
+  },
+  "high_fp": 37
+}

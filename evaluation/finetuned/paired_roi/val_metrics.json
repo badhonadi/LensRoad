@@ -1,0 +1,14 @@
+{
+  "experiment": "paired_roi",
+  "split": "val",
+  "unit": "paired_single_label_image",
+  "count": 260,
+  "accuracy": 0.6615384615384615,
+  "macro_precision": 0.6727977343383349,
+  "macro_recall": 0.6181547619047619,
+  "macro_f1": 0.6336807847349168,
+  "manhole_false_positives": 1,
+  "non_manhole_count": 254,
+  "manhole_false_positive_rate": 0.003937007874015748,
+  "oracle_roi": true
+}

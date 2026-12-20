@@ -1,0 +1,107 @@
+{
+  "map50": 0.26995838378807896,
+  "map50_95": 0.15153491631622534,
+  "best": {
+    "Cracks": {
+      "label": "Cracks",
+      "threshold": 0.36,
+      "tp": 8,
+      "fp": 57,
+      "fn": 132,
+      "precision": 0.12307692307692308,
+      "recall": 0.05714285714285714,
+      "f1": 0.07804878048780488
+    },
+    "Damaged_Asphalt": {
+      "label": "Damaged_Asphalt",
+      "threshold": 0.51,
+      "tp": 48,
+      "fp": 88,
+      "fn": 148,
+      "precision": 0.35294117647058826,
+      "recall": 0.24489795918367346,
+      "f1": 0.2891566265060241
+    },
+    "Open_Manhole": {
+      "label": "Open_Manhole",
+      "threshold": 0.51,
+      "tp": 8,
+      "fp": 12,
+      "fn": 6,
+      "precision": 0.4,
+      "recall": 0.5714285714285714,
+      "f1": 0.47058823529411764
+    },
+    "Potholes": {
+      "label": "Potholes",
+      "threshold": 0.58,
+      "tp": 38,
+      "fp": 28,
+      "fn": 96,
+      "precision": 0.5757575757575758,
+      "recall": 0.2835820895522388,
+      "f1": 0.38
+    },
+    "Water_Filled_Potholes": {
+      "label": "Water_Filled_Potholes",
+      "threshold": 0.64,
+      "tp": 64,
+      "fp": 17,
+      "fn": 72,
+      "precision": 0.7901234567901234,
+      "recall": 0.47058823529411764,
+      "f1": 0.5898617511520737
+    },
+    "micro": {
+      "label": "micro",
+      "threshold": 0.53,
+      "tp": 160,
+      "fp": 172,
+      "fn": 460,
+      "precision": 0.4819277108433735,
+      "recall": 0.25806451612903225,
+      "f1": 0.33613445378151263
+    }
+  },
+  "combined": {
+    "label": "combined",
+    "threshold": "per class",
+    "tp": 166,
+    "fp": 202,
+    "fn": 454,
+    "precision": 0.45108695652173914,
+    "recall": 0.267741935483871,
+    "f1": 0.3360323886639676
+  },
+  "types": {
+    "TP": 205,
+    "partial": 251,
+    "low": 233,
+    "wrong class": 126
+  },
+  "high_fp": 27,
+  "overlap_images": 114,
+  "paired": {
+    "0": 86,
+    "1": 75
+  },
+  "overlaps": {
+    "Damaged_Asphalt / Potholes": 81,
+    "Damaged_Asphalt / Water_Filled_Potholes": 18,
+    "Potholes / Water_Filled_Potholes": 15,
+    "Damaged_Asphalt / Open_Manhole": 2,
+    "Open_Manhole / Potholes": 11,
+    "Open_Manhole / Water_Filled_Potholes": 10,
+    "Cracks / Damaged_Asphalt": 22,
+    "Cracks / Potholes": 2
+  },
+  "manhole": {
+    "wrong class large": 6,
+    "wrong class smaller": 11,
+    "TP smaller": 8,
+    "partial smaller": 5,
+    "low large": 4,
+    "partial large": 1,
+    "low smaller": 1
+  }
+}

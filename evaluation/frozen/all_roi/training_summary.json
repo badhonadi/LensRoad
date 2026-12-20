@@ -1,0 +1,24 @@
+{
+  "experiment": "all_roi",
+  "seed": 42,
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "epochs_limit": 30,
+  "patience": 5,
+  "epochs_run": 30,
+  "best_epoch": 30,
+  "best_val_loss": 0.9221311211585999,
+  "training_duration_seconds": 423.48562259999926,
+  "duration_includes_feature_extraction": true,
+  "class_weights": {
+    "Cracks": 0.7143864598025388,
+    "Damaged_Asphalt": 0.6966987620357634,
+    "Open_Manhole": 10.13,
+    "Potholes": 0.9675262655205349,
+    "Water_Filled_Potholes": 0.9684512428298279
+  },
+  "train_samples": 5065,
+  "validation_samples": 620,
+  "oracle_roi": true,
+  "backbone_features_cached": true
+}

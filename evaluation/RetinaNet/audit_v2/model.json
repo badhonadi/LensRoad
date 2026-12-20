@@ -1,0 +1,71 @@
+{
+  "torch": "2.8.0+cpu",
+  "torchvision": "0.23.0+cpu",
+  "model": "54d7acf42a2bfdecc30423fa677d71d23d5e3d258057d450a66baeaded1346ad",
+  "transform": "GeneralizedRCNNTransform(\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n    Resize(min_size=(640,), max_size=1024, mode='bilinear')\n)",
+  "nms": 0.5,
+  "limit": 100,
+  "topk": 1000,
+  "anchors": [
+    [
+      32,
+      40,
+      50
+    ],
+    [
+      64,
+      80,
+      101
+    ],
+    [
+      128,
+      161,
+      203
+    ],
+    [
+      256,
+      322,
+      406
+    ],
+    [
+      512,
+      645,
+      812
+    ]
+  ],
+  "ratios": [
+    [
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0
+    ],
+    [
+      0.5,
+      1.0,
+      2.0
+    ]
+  ],
+  "classes": [
+    "Cracks",
+    "Damaged_Asphalt",
+    "Open_Manhole",
+    "Potholes",
+    "Water_Filled_Potholes"
+  ],
+  "classification_channels": 6
+}

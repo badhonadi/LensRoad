@@ -1,0 +1,14 @@
+{
+  "experiment": "all_roi",
+  "split": "test",
+  "unit": "object",
+  "count": 618,
+  "accuracy": 0.5614886731391586,
+  "macro_precision": 0.5908049519145475,
+  "macro_recall": 0.619845660814671,
+  "macro_f1": 0.6021790906858908,
+  "manhole_false_positives": 3,
+  "non_manhole_count": 606,
+  "manhole_false_positive_rate": 0.0049504950495049506,
+  "oracle_roi": true
+}
