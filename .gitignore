@@ -28,7 +28,13 @@ saved_models/
 *.pb
 *.tflite
 *.onnx
+*.pth
+*.pt
 logs/
+
+# Datasets
+dataset/
+dataset_split/
 
 # IDE / OS
 .vscode/
