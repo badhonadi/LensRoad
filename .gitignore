@@ -38,3 +38,16 @@ Thumbs.db
 
 # Environment variables
 .env
+
+# LensRoad dataset
+dataset/original/
+dataset/processed/images/
+
+# PyTorch model weights
+models/
+*.pth
+*.pt
+
+# Python cache
+__pycache__/
+*.pyc
