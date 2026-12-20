@@ -1,40 +1,23 @@
-# Byte-compiled / optimized / DLL files
+*.zip
+*:Zone.Identifier*.zip
+*:Zone.Identifier*.zip
+*:Zone.Identifier
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Virtual environments
-venv/
 .venv/
-env/
-ENV/
-lensroad_env/
+venv/
 
-# Jupyter Notebook
-.ipynb_checkpoints/
+# Dataset
+road_dataset/
+road_yolo/images/
+road_yolo/labels/
 
-# Distribution / packaging
-build/
-dist/
-*.egg-info/
+# Training results and model weights
+runs/
+LensRoad_Results/
+*.pt
 
-# TensorFlow / Keras / Model checkpoints & saved models
-checkpoints/
-saved_models/
-*.h5
-*.hdf5
-*.keras
-*.ckpt
-*.pb
-*.tflite
-*.onnx
-logs/
-
-# IDE / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Environment variables
-.env
+# Cache
+.cache/
+*.cache
