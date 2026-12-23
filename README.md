@@ -48,7 +48,7 @@ ResNet50, EfficientNetB0, and DenseNet121 are planned future model implementatio
 
 ### Ongoing
 
-- Manual review of training-set crack candidates. **150 of 522 candidates have been reviewed; 372 remain.** Reviewed decisions and notes are retained in separate rank-batch CSVs. Candidate predictions are not treated as confirmed annotation errors until reviewed.
+- Manual review of training-set crack candidates. **270 of 522 candidates have been reviewed; 252 remain.** Reviewed decisions and notes are retained in separate rank-batch CSVs. Candidate predictions are not treated as confirmed annotation errors until reviewed.
 
 ### Planned
 
@@ -229,7 +229,7 @@ The checked-in [confusion matrix image](results/confusion_matrices.png) was gene
 
 A training annotation audit workflow identifies candidate images that may have damage labels missing from their existing annotations. The initial candidate file contains 522 rows; only reviewed rank batches are published as completed review evidence.
 
-The five reviewed batches contain 150 unique candidates in total: 24 marked YES, 88 marked NO, and 38 marked UNCERTAIN for `Missing_Crack_Annotation`. The remaining 372 candidates are still awaiting review. Each reviewed CSV preserves the original review decisions and `Reviewer_Notes`.
+The nine reviewed batches contain 270 unique candidates in total: 29 marked YES, 125 marked NO, and 116 marked UNCERTAIN for `Missing_Crack_Annotation`. The remaining 252 candidates are still awaiting review. Each reviewed CSV preserves the original review decisions and `Reviewer_Notes`.
 
 The reviewed training batches and their generated count summary are maintained under:
 
@@ -237,7 +237,7 @@ The reviewed training batches and their generated count summary are maintained u
 results/training_annotation_audit/
 ```
 
-The full 522-row candidate file is not included as completed review evidence because 492 rows are unreviewed. A separate 30-row manual audit is retained at `results/manual_audit/manual_audit.csv`; it is not part of the 150/522 training-candidate count.
+The full 522-row candidate file is not included as completed review evidence because 252 rows are unreviewed. A separate 30-row manual audit is retained at `results/manual_audit/manual_audit.csv`; it is not part of the 270/522 training-candidate count.
 
 ## Project Structure
 
@@ -259,6 +259,10 @@ LensRoad/
 ├── training_annotation_audit_rank61_90.py
 ├── training_annotation_audit_rank91_120.py
 ├── training_annotation_audit_rank121_150.py
+├── training_annotation_audit_rank151_180.py
+├── training_annotation_audit_rank181_210.py
+├── training_annotation_audit_rank211_240.py
+├── training_annotation_audit_rank241_270.py
 ├── class_report.csv
 ├── duplicate_report.csv
 ├── results/
