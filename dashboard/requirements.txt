@@ -1,0 +1,11 @@
+# Web Framework
+Flask>=3.0.0
+Werkzeug>=3.0.0
+
+# Deep Learning & Inference
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Image & Numerical Processing
+Pillow>=10.0.0
+numpy>=1.24.0

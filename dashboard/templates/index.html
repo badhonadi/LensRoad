@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LensRoad – AI Road Damage Assessment Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="url(#lensroadGrad)" />
+            <path d="M12 31L16.5 11H23.5L28 31" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 14V17M20 21V24M20 28V30" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <circle cx="20" cy="19" r="7.5" stroke="#BFDBFE" stroke-width="1.8" stroke-dasharray="3 2" />
+            <defs>
+              <linearGradient id="lensroadGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB" />
+                <stop offset="1" stop-color="#1D4ED8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">LensRoad</span>
+          <span class="brand-sub">AI Road Damage Assessment</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-view="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="detection">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+          <span>AI Detection</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 15" />
+          </svg>
+          <span>Prediction History</span>
+          <span id="history-count-badge" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="about">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-info-card">
+          <div class="info-label">Active Inference Engine</div>
+          <div class="info-value">MobileNetV2 (PyTorch)</div>
+          <div class="info-meta">5 Multi-Label Classes · CPU</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">LensRoad</h1>
+            <p id="page-subtitle" class="page-subtitle">AI Road Damage Assessment</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="system-status-pill" class="status-pill status-checking" role="status" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="system-status-text">Checking system...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- ========================================================= -->
+        <!-- VIEW 1: DASHBOARD OVERVIEW                                -->
+        <!-- ========================================================= -->
+        <section id="view-dashboard" class="view-section active" aria-labelledby="dashboard-heading">
+          <div class="hero-card card">
+            <div class="hero-content">
+              <span class="hero-eyebrow">Smart Civic Infrastructure Assessment</span>
+              <h2 id="dashboard-heading">LensRoad – AI-Powered Road Damage Assessment</h2>
+              <p>
+                Analyze road surface imagery using our trained MobileNetV2 multi-label classifier
+                with validation-tuned per-class probability thresholds to support smart civic
+                complaint routing.
+              </p>
+              <div class="hero-actions">
+                <button id="hero-start-btn" class="btn btn-primary" type="button">
+                  Start AI Detection
+                </button>
+                <button id="hero-about-btn" class="btn btn-secondary" type="button">
+                  View Model Details
+                </button>
+              </div>
+            </div>
+            <div class="hero-badge-grid">
+              <div class="mini-stat">
+                <span class="mini-stat-label">Active Model</span>
+                <span class="mini-stat-val">MobileNetV2</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Damage Classes</span>
+                <span class="mini-stat-val">5 Labels</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Inference Mode</span>
+                <span class="mini-stat-val">Multi-Label Sigmoid</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Input Size</span>
+                <span class="mini-stat-val">224 &times; 224 px</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Scans (Local)</span>
+              <strong id="kpi-total-scans" class="kpi-value">0</strong>
+              <span class="kpi-sub">Saved in browser history</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Damage Detected</span>
+              <strong id="kpi-damage-detected" class="kpi-value">0</strong>
+              <span class="kpi-sub">Images crossing &ge; 1 threshold</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Model Readiness</span>
+              <strong id="kpi-model-status" class="kpi-value">Checking</strong>
+              <span class="kpi-sub">PyTorch MobileNetV2 checkpoint</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Coming Soon Models</span>
+              <strong class="kpi-value">3</strong>
+              <span class="kpi-sub">ResNet50, EfficientNetB0, DenseNet121</span>
+            </div>
+          </div>
+
+          <div class="dashboard-two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Supported Road Damage Classes &amp; Tuned Thresholds</h3>
+              </div>
+              <div class="threshold-list">
+                <div class="threshold-row">
+                  <span class="threshold-name">Cracks</span>
+                  <span class="threshold-pill">Threshold: 0.14</span>
+                </div>
+                <div class="threshold-row">
+                  <span class="threshold-name">Damaged Asphalt</span>
+                  <span class="threshold-pill">Threshold: 0.33</span>
+                </div>
+                <div class="threshold-row">
+                  <span class="threshold-name">Potholes</span>
+                  <span class="threshold-pill">Threshold: 0.32</span>
+                </div>
+                <div class="threshold-row">
+                  <span class="threshold-name">Water Filled Potholes</span>
+                  <span class="threshold-pill">Threshold: 0.26</span>
+                </div>
+                <div class="threshold-row">
+                  <span class="threshold-name">Open Manhole</span>
+                  <span class="threshold-pill">Threshold: 0.11</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header card-header-split">
+                <h3>Recent Assessments</h3>
+                <button id="dash-view-history-btn" class="btn-link" type="button">View all &rarr;</button>
+              </div>
+              <div id="dashboard-recent-list" class="recent-list">
+                <p class="empty-muted">No road assessments yet. Run your first scan in AI Detection.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: AI DETECTION                                      -->
+        <!-- ========================================================= -->
+        <section id="view-detection" class="view-section" aria-labelledby="detection-heading">
+          <!-- Step 1: Four AI Model Selection -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="detection-heading">1. Select AI Model</h2>
+                <p class="card-subtitle">
+                  Choose an active trained model for inference. Unavailable models are disabled until trained.
+                </p>
+              </div>
+            </div>
+
+            <div class="model-grid" role="radiogroup" aria-label="AI Model Selection">
+              <!-- Active Model -->
+              <button
+                type="button"
+                class="model-card active selected"
+                data-model="MobileNetV2"
+                aria-pressed="true"
+              >
+                <div class="model-card-top">
+                  <span class="model-name">MobileNetV2</span>
+                  <span class="badge badge-active">ACTIVE</span>
+                </div>
+                <p class="model-desc">
+                  Trained 5-class multi-label classifier with validation-tuned sigmoid thresholds.
+                </p>
+                <div class="model-meta">Selected for inference</div>
+              </button>
+
+              <!-- Disabled Models -->
+              <button
+                type="button"
+                class="model-card disabled"
+                data-model="ResNet50"
+                disabled
+                aria-disabled="true"
+                title="ResNet50 is coming soon and not yet trained."
+              >
+                <div class="model-card-top">
+                  <span class="model-name">ResNet50</span>
+                  <span class="badge badge-soon">COMING SOON</span>
+                </div>
+                <p class="model-desc">
+                  Deep residual architecture planned for future benchmark comparison.
+                </p>
+                <div class="model-meta">Unavailable</div>
+              </button>
+
+              <button
+                type="button"
+                class="model-card disabled"
+                data-model="EfficientNetB0"
+                disabled
+                aria-disabled="true"
+                title="EfficientNetB0 is coming soon and not yet trained."
+              >
+                <div class="model-card-top">
+                  <span class="model-name">EfficientNetB0</span>
+                  <span class="badge badge-soon">COMING SOON</span>
+                </div>
+                <p class="model-desc">
+                  Compound-scaled efficient backbone planned for future integration.
+                </p>
+                <div class="model-meta">Unavailable</div>
+              </button>
+
+              <button
+                type="button"
+                class="model-card disabled"
+                data-model="DenseNet121"
+                disabled
+                aria-disabled="true"
+                title="DenseNet121 is coming soon and not yet trained."
+              >
+                <div class="model-card-top">
+                  <span class="model-name">DenseNet121</span>
+                  <span class="badge badge-soon">COMING SOON</span>
+                </div>
+                <p class="model-desc">
+                  Densely connected convolutional network planned for future release.
+                </p>
+                <div class="model-meta">Unavailable</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Image Input Options -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>2. Upload or Capture Road Image</h2>
+                <p class="card-subtitle">
+                  Provide a road image via device upload, drag-and-drop, or your device camera (JPG, JPEG, PNG · max 10 MB).
+                </p>
+              </div>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="detection-error" class="alert alert-error hidden" role="alert">
+              <span id="detection-error-text"></span>
+            </div>
+
+            <!-- Drag & Drop / Upload Zone -->
+            <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drag and drop road image here or click to upload">
+              <input
+                id="file-input"
+                type="file"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                class="sr-only"
+              />
+              <div class="drop-zone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <p class="drop-zone-title">Drag &amp; drop a road image here</p>
+              <p class="drop-zone-sub">or choose one of the input options below</p>
+              <div class="input-actions">
+                <button id="upload-btn" class="btn btn-primary" type="button">
+                  Upload from Device
+                </button>
+                <button id="camera-open-btn" class="btn btn-secondary" type="button">
+                  Take Photo Using Camera
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Camera Panel -->
+            <div id="camera-panel" class="camera-panel hidden">
+              <div class="camera-header">
+                <span class="camera-title">Live Camera Preview</span>
+                <button id="camera-close-btn" class="btn btn-ghost btn-sm" type="button">
+                  Close Camera
+                </button>
+              </div>
+              <div class="camera-video-wrap">
+                <video id="camera-video" autoplay playsinline muted></video>
+              </div>
+              <div class="camera-controls">
+                <button id="camera-capture-btn" class="btn btn-primary" type="button">
+                  Capture Photo
+                </button>
+              </div>
+              <canvas id="camera-canvas" class="hidden"></canvas>
+            </div>
+
+            <!-- Selected Image Preview -->
+            <div id="preview-panel" class="preview-panel hidden">
+              <div class="preview-media">
+                <img id="preview-image" src="" alt="Selected road preview" />
+              </div>
+              <div class="preview-details">
+                <div class="preview-meta">
+                  <span class="meta-chip" id="preview-filename">road_image.jpg</span>
+                  <span class="meta-chip" id="preview-filesize">0 KB</span>
+                  <span class="meta-chip meta-chip-blue" id="preview-model-chip">Model: MobileNetV2</span>
+                </div>
+                <div class="preview-buttons">
+                  <button id="analyze-btn" class="btn btn-primary btn-lg" type="button">
+                    <span id="analyze-spinner" class="spinner hidden" aria-hidden="true"></span>
+                    <span id="analyze-btn-text">Analyze Road</span>
+                  </button>
+                  <button id="replace-image-btn" class="btn btn-secondary" type="button">
+                    Replace Image
+                  </button>
+                  <button id="remove-image-btn" class="btn btn-danger-outline" type="button">
+                    Remove Image
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Prediction Result Dashboard -->
+          <div id="result-panel" class="card result-panel hidden" aria-live="polite">
+            <div class="card-header card-header-split">
+              <div>
+                <h2>3. Prediction Result Dashboard</h2>
+                <p id="result-timestamp" class="card-subtitle"></p>
+              </div>
+              <div class="result-top-actions no-print">
+                <button id="download-html-btn" class="btn btn-secondary btn-sm" type="button">
+                  Download HTML Report
+                </button>
+                <button id="print-pdf-btn" class="btn btn-secondary btn-sm" type="button">
+                  Print / Save PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="result-grid">
+              <!-- Left Column: Road Image & Metadata -->
+              <div class="result-image-col">
+                <div class="result-image-box">
+                  <img id="result-image" src="" alt="Analyzed road surface" />
+                </div>
+                <div class="result-meta-list">
+                  <div class="meta-item">
+                    <span class="meta-key">Selected AI Model</span>
+                    <strong id="result-model" class="meta-val">MobileNetV2</strong>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-key">Prediction Status</span>
+                    <span id="result-status-badge" class="badge"></span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-key">Image File</span>
+                    <span id="result-filename" class="meta-val"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Detected Damage & Class Probabilities -->
+              <div class="result-probs-col">
+                <div id="detected-summary-box" class="detected-summary-box">
+                  <h3>Detected Road Damage</h3>
+                  <div id="detected-classes-list" class="detected-tags"></div>
+                </div>
+
+                <div class="probabilities-section">
+                  <h3>Class Probabilities &amp; Thresholds</h3>
+                  <div id="probability-bars" class="probability-bars"></div>
+                </div>
+
+                <div class="disclaimer-box">
+                  <strong>Important Note:</strong> These percentages represent model classification
+                  probabilities, <strong>NOT</strong> the percentage of road surface damaged.
+                  LensRoad performs image-level multi-label classification and does not perform
+                  segmentation or damaged-road area estimation.
+                </div>
+              </div>
+            </div>
+
+            <div class="result-footer-actions no-print">
+              <button id="analyze-another-btn" class="btn btn-primary" type="button">
+                Analyze Another Image
+              </button>
+              <button id="clear-result-btn" class="btn btn-secondary" type="button">
+                Clear / Reset Prediction
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: PREDICTION HISTORY                                -->
+        <!-- ========================================================= -->
+        <section id="view-history" class="view-section" aria-labelledby="history-heading">
+          <div class="card">
+            <div class="card-header card-header-split">
+              <div>
+                <h2 id="history-heading">Prediction History</h2>
+                <p class="card-subtitle">
+                  Stored locally in your browser (localStorage). Click any record to inspect its full probabilities.
+                </p>
+              </div>
+              <div class="history-controls">
+                <select id="history-filter" class="select-input" aria-label="Filter prediction history">
+                  <option value="all">All Predictions</option>
+                  <option value="detected">Damage Detected</option>
+                  <option value="none">No Damage Above Threshold</option>
+                </select>
+                <button id="clear-history-btn" class="btn btn-danger-outline btn-sm" type="button">
+                  Clear History
+                </button>
+              </div>
+            </div>
+
+            <div id="history-list" class="history-list">
+              <p class="empty-muted">No prediction history recorded yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: ABOUT PROJECT                                     -->
+        <!-- ========================================================= -->
+        <section id="view-about" class="view-section" aria-labelledby="about-heading">
+          <div class="card">
+            <h2 id="about-heading">About LensRoad</h2>
+            <p class="about-lead">
+              <strong>LensRoad – AI-Powered Road Damage Assessment and Smart Civic Complaint Routing System</strong>
+              is a deep-learning-based multi-label classification system designed to identify road
+              surface hazards from street-level imagery and assist civic authorities in prioritizing
+              maintenance workflows.
+            </p>
+
+            <div class="about-grid">
+              <div class="about-box">
+                <h3>Model &amp; Inference Pipeline</h3>
+                <ul>
+                  <li><strong>Active Backbone:</strong> MobileNetV2 (PyTorch, CPU inference)</li>
+                  <li><strong>Input Preprocessing:</strong> Resize to 224&times;224, ImageNet normalization</li>
+                  <li><strong>Output Activation:</strong> Multi-label Sigmoid probabilities</li>
+                  <li><strong>Decision Rule:</strong> Per-class validation-tuned thresholds</li>
+                  <li><strong>Planned Models:</strong> ResNet50, EfficientNetB0, DenseNet121 (Coming Soon)</li>
+                </ul>
+              </div>
+
+              <div class="about-box">
+                <h3>Five Road Damage Classes</h3>
+                <ul>
+                  <li><strong>Cracks</strong> (Threshold: 0.14)</li>
+                  <li><strong>Damaged_Asphalt</strong> (Threshold: 0.33)</li>
+                  <li><strong>Potholes</strong> (Threshold: 0.32)</li>
+                  <li><strong>Water_Filled_Potholes</strong> (Threshold: 0.26)</li>
+                  <li><strong>Open_Manhole</strong> (Threshold: 0.11)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="disclaimer-box">
+              <strong>Scope &amp; Methodology Note:</strong> LensRoad predicts image-level
+              classification probabilities for each damage category independently. Output
+              percentages indicate model confidence scores, not the percentage of road area damaged.
+              Pixel-level segmentation and surface area estimation are not part of this model.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

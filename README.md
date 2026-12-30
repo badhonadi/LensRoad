@@ -48,12 +48,13 @@ ResNet50, EfficientNetB0, and DenseNet121 are planned future model implementatio
 
 ### Ongoing
 
-- Manual review of training-set crack candidates. **270 of 522 candidates have been reviewed; 252 remain.** Reviewed decisions and notes are retained in separate rank-batch CSVs. Candidate predictions are not treated as confirmed annotation errors until reviewed.
+- The 522 training-set crack candidates have been reviewed in rank batches. The consolidated first-pass decisions are **41 YES, 238 NO, and 243 UNCERTAIN**. These are reviewer decisions about possible missing Crack labels, not model test-set metrics.
+- The 41 first-pass YES candidates received a separate follow-up review. The current follow-up CSV records **19 YES, 10 NO, and 12 UNCERTAIN**. The 19 YES cases are marked for annotation addition or boundary refinement, but the COCO annotation JSON has not yet been modified.
 
 ### Planned
 
-- Finish the manual audit and correct annotations where reviewers confirm missing labels.
-- Retrain and reevaluate the classifier using corrected annotations.
+- Verify and, where appropriate, correct the COCO polygon/bounding-box annotations for confirmed cases.
+- Retrain and reevaluate the classifier only after any annotation corrections are completed and validated.
 - Implement segmentation-based damage-area estimation.
 - Build backend/frontend integration for civic complaint routing and complete system testing.
 - Compare MobileNetV2 with planned ResNet50, EfficientNetB0, and DenseNet121 implementations.
@@ -182,6 +183,38 @@ The evaluation script loads the trained checkpoint and tuned thresholds and repo
 - Exact-match accuracy
 - Test loss
 
+## Single-Image Prediction and Visual Report
+
+After training, threshold tuning, and evaluation, the saved MobileNetV2 checkpoint can be used to classify a new road image.
+
+### Terminal prediction
+
+Place an image in the project folder (or provide its full/relative path), then run:
+
+```bash
+python predict.py my_roads_image.jpg
+```
+
+The script reports the probability and tuned threshold for each of the five damage classes, and lists the classes that cross their thresholds.
+
+### HTML visual report
+
+To generate a visual report containing the input image, class probabilities, probability bars, thresholds, and detected classes, run:
+
+```bash
+python predict_report.py my_roads_image.jpg
+```
+
+The report is saved under:
+
+```text
+results/prediction_reports/my_roads_image_prediction_report.html
+```
+
+Open the HTML file in a web browser. The report embeds the input image, so it can be viewed independently.
+
+**Important:** The displayed probabilities are image-level classification scores, not percentages of road area damaged. The current classifier does not draw damage boundaries or calculate damaged-road area. Images outside the dataset can be used for demonstrations, but their predictions are not formal test-set accuracy measurements.
+
 ## Current Model Performance
 
 The following results were produced by running the current `evaluate.py` against the local 471-image test split and the saved MobileNetV2 checkpoint. Thresholds were selected on the validation split. The captured report is available at [results/evaluation/test_evaluation.md](results/evaluation/test_evaluation.md).
@@ -227,11 +260,13 @@ The checked-in [confusion matrix image](results/confusion_matrices.png) was gene
 
 ## Annotation Audit
 
-A training annotation audit workflow identifies candidate images that may have damage labels missing from their existing annotations. The initial candidate file contains 522 rows; only reviewed rank batches are published as completed review evidence.
+A training annotation audit workflow identifies candidate images where the model predicts Cracks but the existing image-level COCO labels do not include Cracks. This creates candidates for human review; it does not prove that the model is correct or that an annotation is missing.
 
-The nine reviewed batches contain 270 unique candidates in total: 29 marked YES, 125 marked NO, and 116 marked UNCERTAIN for `Missing_Crack_Annotation`. The remaining 252 candidates are still awaiting review. Each reviewed CSV preserves the original review decisions and `Reviewer_Notes`.
+The first-pass audit covers all **522 candidates**. The consolidated decisions are **41 YES, 238 NO, and 243 UNCERTAIN** for `Missing_Crack_Annotation`.
 
-The reviewed training batches and their generated count summary are maintained under:
+The 41 first-pass YES candidates were then reviewed separately. The current follow-up CSV records **19 YES, 10 NO, and 12 UNCERTAIN**. For the 19 follow-up YES cases, the CSV records 6 `ADD_CRACK_ANNOTATION` and 13 `REFINE_BOUNDARY` actions. These are review outcomes/recommendations only: no COCO JSON polygon edits or annotation-correction retraining have been completed yet.
+
+The reviewed training batches and follow-up review evidence are maintained under:
 
 ```text
 results/training_annotation_audit/
@@ -254,6 +289,8 @@ LensRoad/
 ├── tune_thresholds.py
 ├── evaluate.py
 ├── confusion_matrix.py
+├── predict.py
+├── predict_report.py
 ├── training_annotation_audit.py
 ├── training_annotation_audit_rank31_60.py
 ├── training_annotation_audit_rank61_90.py
@@ -269,6 +306,8 @@ LensRoad/
 │   ├── confusion_matrices.png
 │   ├── dataset_preparation/dataset_split_summary.csv
 │   ├── evaluation/test_evaluation.md
+│   ├── prediction_reports/
+│   │   └── *_prediction_report.html
 │   └── training_annotation_audit/
 │       ├── audit_summary.csv
 │       └── training_audit_rank*_*.csv
@@ -282,12 +321,13 @@ LensRoad/
 - The current implementation uses MobileNetV2 only.
 - ResNet50, EfficientNetB0, and DenseNet121 are planned for future comparison.
 - The current model performs image-level multi-label classification; it does not generate pixel-level damage segmentation masks.
-- Annotation correction and retraining are pending completion of manual review.
-- Segmentation-based area estimation, backend/frontend civic routing integration, and system testing are not yet implemented.
+- The manual audit has identified follow-up cases, but confirmed COCO polygon edits and retraining have not yet been completed.
+- The current classifier performs image-level multi-label classification only; segmentation-based damage-area estimation is not implemented.
+- Backend/frontend civic complaint routing and end-to-end system testing are not yet implemented.
 
 ## Repository Notes
 
-The raw dataset, `dataset_split/` image folders, virtual environment, and trained model checkpoints are not included in the repository. Generated contact sheets and intermediate visualizations are also excluded; the final confusion-matrix figure and audit/evaluation CSV/Markdown evidence are retained.
+The raw dataset, `dataset_split/` image folders, virtual environment, and trained model checkpoints are not included in the repository. Generated contact sheets and temporary visualizations are excluded; selected final evaluation and annotation-audit evidence may be retained. Prediction HTML reports are generated locally under `results/prediction_reports/`.
 
 Users must provide the dataset locally and run the training workflow to generate the checkpoint and threshold files.
 
