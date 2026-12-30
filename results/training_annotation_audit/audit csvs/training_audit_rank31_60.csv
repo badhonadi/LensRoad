@@ -1,0 +1,31 @@
+Rank,Image_ID,Filename,Crack_Probability,Existing_Annotations,Crack_Actually_Present,Missing_Crack_Annotation,Reviewer_Notes
+31,1368,163_jpg.rf.f8c99a587305219d61ea0a7f49e4df9e.jpg,0.5287,Damaged_Asphalt,YES,YES,Visible branching crack-like fissure across the road surface; no Crack annotation.
+32,942,192_jpg.rf.9177181bb94a85a4d1a7611eab2cdc06.jpg,0.5273,Damaged_Asphalt,YES,YES,Multiple visible narrow fissures on the asphalt; no Crack annotation.
+33,2536,47_jpg.rf.efadd2fec34978935fcbdee18f5e6e0a.jpg,0.5269,"Damaged_Asphalt, Potholes",UNCERTAIN,UNCERTAIN,"Damaged surface is visible, but a distinct crack cannot be confirmed from the contact sheet."
+34,1140,114_jpg.rf.ba022f5f6fe3e009b77a45c7b261cdf8.jpg,0.5215,Potholes,NO,NO,Small pothole-like mark only; no clear crack visible.
+35,1437,IMG_20260501_170957_jpg.rf.627976cbe2d51a4118d71b8074604adc.jpg,0.5153,Damaged_Asphalt,NO,NO,Rough asphalt texture and damaged patch; no distinct crack visible.
+36,3148,43_jpg.rf.0291936437a63bebd5aa54ccecd046dd.jpg,0.5107,Potholes,NO,NO,Visible pothole/damaged area; no separate crack line confirmed.
+37,1102,134_jpg.rf.f4d0758cf2abecd41a24e220401ab814.jpg,0.5048,Potholes,NO,NO,Pothole-like damaged spots; no clear crack visible.
+38,2699,47_jpg.rf.1379f9d95a5d7c9dd2618a150912a2ec.jpg,0.4988,"Damaged_Asphalt, Potholes",UNCERTAIN,UNCERTAIN,"Irregular damaged areas are visible, but crack versus surface damage is unclear."
+39,2578,112_jpg.rf.ea04e9594e3bd02d97cbfbadd344bb9f.jpg,0.498,Potholes,NO,NO,Small isolated pothole-like mark; no clear crack visible.
+40,2947,IMG_20250826_083026_jpg.rf.a0922da1b363c2fd8e75e09c2b4c632f.jpg,0.4963,Damaged_Asphalt,NO,NO,Rough surface patch; no distinct crack visible.
+41,1287,10_jpg.rf.cafe21d60e53682f7fb42e7a88413f7e.jpg,0.4956,"Potholes, Water_Filled_Potholes",NO,NO,Pothole and water-filled/damaged areas; no separate crack confirmed.
+42,1710,9_jpg.rf.4a0dc8369da8609cd6a10bfebf0ae9e0.jpg,0.488,Damaged_Asphalt,YES,YES,A narrow elongated fissure is visible on the road; no Crack annotation.
+43,1922,42_jpg.rf.4b37c1e7c370105c3d7d4a2a95ecb4cc.jpg,0.4852,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,Large damaged patches are visible; a distinct crack cannot be reliably separated from texture.
+44,1052,IMG-20251211-WA0145_jpg.rf.f289e51822f14d3fdb40d72cf52e6ab7.jpg,0.4802,Damaged_Asphalt,NO,NO,Irregular pothole/damaged patch; no clear crack line visible.
+45,2701,WhatsApp-Image-2026-02-15-at-12-04-02-PM_jpeg.rf.a8f4164c50e71ea943a93f6e7d250ccc.jpg,0.4796,Damaged_Asphalt,YES,YES,Long narrow crack-like fissure is visible; no Crack annotation.
+46,1882,123_jpg.rf.e4f57831bb91d526b7d536e1e0e9b3f7.jpg,0.4795,Potholes,NO,NO,Pothole-like areas and tree shadows; no distinct crack visible.
+47,2302,62_jpg.rf.83006b993c0d5d8740b7faeec166a21a.jpg,0.472,Potholes,NO,NO,Several pothole-like damaged spots; no clear crack visible.
+48,218,18_jpg.rf.6521bdcb35c2c75f2484ed41501e938c.jpg,0.4692,Damaged_Asphalt,NO,NO,Large damaged asphalt patch; no distinct crack line confirmed.
+49,2261,IMG_20250826_083028_jpg.rf.f76c633972e705a9f484eb2c75b89635.jpg,0.4675,Damaged_Asphalt,YES,YES,"Long, narrow, continuous fissure is clearly visible; no Crack annotation."
+50,1226,WhatsApp-Image-2026-02-15-at-12-04-01-PM_jpeg.rf.6af549c28688c28fb18b28bfd3cb2ffb.jpg,0.4608,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,Rough elongated damaged area; crack cannot be distinguished confidently from surface texture.
+51,1935,IMG_20260501_195204_jpg.rf.06f7797d44a59bdf07ceafa6b0590a3b.jpg,0.46,Damaged_Asphalt,NO,NO,Large damaged patch with surface debris; no distinct crack confirmed.
+52,1860,100_jpg.rf.3b8c2ed9cdb47249c999cfc9182fa77a.jpg,0.4598,Damaged_Asphalt,NO,NO,Multiple pothole-like areas; no clear crack visible.
+53,157,WhatsApp-Image-2026-04-27-at-12-36-19-AM-1-_jpeg.rf.ece9c8d82a0edf88137672ce47a4b368.jpg,0.4563,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,"A narrow horizontal mark is visible, but image blur prevents confirming it as a crack."
+54,2768,147_jpg.rf.ccc0992a098ab6f24c28be944a2c4447.jpg,0.4455,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,Elongated damaged area has a jagged boundary; cannot confirm a separate crack.
+55,2877,IMG-20251211-WA0061_jpg.rf.22c5de72ddffaf59e20f3034d1b73536.jpg,0.4454,Potholes,NO,NO,Broad irregular pothole-like damaged area; no distinct crack visible.
+56,650,163_jpg.rf.a51766789ec204169c1c93e807717dae.jpg,0.4435,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,"Large damaged strip is visible, but the thin feature may be debris rather than a crack."
+57,1855,IMG_20251210_140215_jpg.rf.ee1c8e4548063b0d199a3fa4a447631d.jpg,0.4428,"Damaged_Asphalt, Potholes",NO,NO,Multiple damaged/pothole-like patches; no distinct crack visible.
+58,599,151_jpg.rf.3bbe03e4fd3c516c3828b771bbfd1fdd.jpg,0.4422,"Damaged_Asphalt, Potholes",NO,NO,Rough asphalt patch; no distinct crack visible.
+59,746,69_jpg.rf.84695b03e285eb0bf3ee2689a6a41b02.jpg,0.4419,"Damaged_Asphalt, Potholes",NO,NO,Small localized damaged patch; no clear crack visible.
+60,2626,65_jpg.rf.04809ed22b406dab95f5c54ca67ab2e8.jpg,0.4384,"Damaged_Asphalt, Potholes",NO,NO,Small pothole-like area; no distinct crack visible.

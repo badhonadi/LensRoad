@@ -1,0 +1,31 @@
+﻿Rank,Image_ID,Filename,Crack_Probability,Existing_Annotations,Crack_Actually_Present,Missing_Crack_Annotation,Reviewer_Notes
+181,2781,70_jpg.rf.12e35e38201f38eaca564afbd531ca64.jpg,0.2834,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,Large irregular damaged patch; no separate crack line is clearly distinguishable at this resolution.
+182,1767,Copy-of-IMG_6928_JPG.rf.5483294d20b64d8689e0588fec00696f.jpg,0.2833,Water_Filled_Potholes,NO,NO,Water-filled pothole or surface patch; no distinct crack is visible.
+183,2843,159_jpg.rf.550c481ee8ff0cb9bd215095cecc35f0.jpg,0.2815,Damaged_Asphalt,NO,NO,Small surface marks on otherwise smooth pavement; no clear crack is visible.
+184,2270,WhatsApp-Image-2026-02-15-at-12-06-12-PM-1-_jpeg.rf.aec2f0311f39aeef8b83fbd6640aa821.jpg,0.2807,Damaged_Asphalt,YES,YES,"A distinct narrow, branching fissure is visible across the pavement; existing labels do not include a crack annotation."
+185,1589,101_jpg.rf.064c3d6d90ca1c0993d9ab35aa8e1ab1.jpg,0.2806,Potholes,NO,NO,"Outlined areas appear to be pothole or surface-damage regions, not clear cracks."
+186,259,33_jpg.rf.091556b5ecbb5113c7c8745c3c2d7184.jpg,0.2798,Potholes,NO,NO,Small isolated surface defect; no definite crack line is visible.
+187,5,Copy-of-50_jpg.rf.45dc1722c1754b965996f09e654dbf35.jpg,0.2796,Potholes,NO,NO,Rounded surface defect consistent with a pothole; no distinct crack is visible.
+188,1393,IMG_20250826_083045_jpg.rf.7e8d863be1f5d43cec89fb1bf4df9853.jpg,0.279,"Damaged_Asphalt, Potholes",UNCERTAIN,UNCERTAIN,"Several small outlined surface features are visible, but none can be confirmed as a crack."
+189,463,Copy-of-n35_jpg.rf.d65d2be07ff05833b4ab07f1acf4aef1.jpg,0.2781,Potholes,YES,YES,"A long, narrow, branching fissure is clearly visible on the pavement; no crack category is listed in the existing annotations."
+190,256,Copy-of-38_jpg.rf.535cc5c97ff9577e4867c8ad36ae0c99.jpg,0.2777,Potholes,YES,YES,Thin branching cracks are visible on the pavement outside the small annotated regions; no crack annotation is listed.
+191,3113,IMG_20251210_135812_jpg.rf.225c16ec3e4e164be6bcd8034781896a.jpg,0.2768,Damaged_Asphalt,NO,NO,Small isolated defect near the road junction; no definite crack line is visible.
+192,1098,118_jpg.rf.225d489f37700c18162697c6b8832a53.jpg,0.2738,Damaged_Asphalt,NO,NO,"Rounded isolated patch appears to be a pothole or surface defect, not a crack."
+193,2383,IMG_20260501_170944_jpg.rf.315883a63bdcdbc65267b9f1a3c5912b.jpg,0.2721,Damaged_Asphalt,NO,NO,Irregular damaged patch with a broad boundary; no separate crack line is clearly visible.
+194,505,99_jpg.rf.9b0d4cd9cc2a531969522c52327a55ca.jpg,0.2714,Potholes,NO,NO,Small isolated marks on the road; no clear crack is visible.
+195,1259,IMG_20260501_203722_jpg.rf.a923a5ff425389d6a99f828ddde02506.jpg,0.2714,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,"A thin irregular feature is present, but the low-contrast image does not confirm whether it is a crack."
+196,2030,IMG_20260501_204241_jpg.rf.25b79f565c8ae82df08f263fef81f6d8.jpg,0.2682,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,Large rough damaged region; the visible boundary may be surface damage rather than a crack.
+197,2628,IMG_20250826_083035_jpg.rf.2684a8cd4f4f4f441e894504e4920cfa.jpg,0.2675,"Damaged_Asphalt, Potholes",NO,NO,Broad rounded damaged patch; no distinct narrow crack line is visible.
+198,1298,IMG_20260501_174929_jpg.rf.1eada1e822c40c4a6c295e637c7ceb06.jpg,0.2672,Damaged_Asphalt,NO,NO,Outlined narrow region appears to be a surface patch; no definite crack is visible.
+199,1449,212_jpg.rf.d4466783f2be22ab1b7369a6ee87dc66.jpg,0.2672,Potholes,NO,NO,Tree shadows and small surface marks; no definite pavement crack is visible.
+200,1886,Copy-of-n34_jpg.rf.f2102a8f06b5fd7f84e2244541db7a2c.jpg,0.2662,Potholes,UNCERTAIN,UNCERTAIN,Long narrow irregular feature could be a crack or damaged seam; not clear enough to confirm.
+201,2598,IMG_20260501_204230_jpg.rf.1f968524c49e95b43f9889cf960b8282.jpg,0.266,Potholes,UNCERTAIN,UNCERTAIN,Long damaged strip with an irregular edge; a separate crack cannot be confirmed from this view.
+202,1071,43_jpg.rf.c42aa930e7771361e3cb0dd2a9cc9a5d.jpg,0.2655,"Damaged_Asphalt, Potholes",NO,NO,Outlined region is a broad surface defect or pothole; no distinct crack is visible.
+203,985,WhatsApp-Image-2026-02-15-at-12-04-02-PM_jpeg.rf.63cfadb93f8845bea9bd6b1123e07f99.jpg,0.2646,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,Extensive rough surface damage; the image does not clearly distinguish a crack from general deterioration.
+204,916,98_jpg.rf.4323e1ba9d9559a8e9c66eef3aef0c1b.jpg,0.2636,Potholes,NO,NO,Outlined broad patches appear to be potholes or damaged areas; no definite crack line is visible.
+205,2902,IMG-20251211-WA0111_jpg.rf.7bf776c572b12408d874e4331914d0fa.jpg,0.2633,Potholes,NO,NO,Small isolated surface mark; no clear crack is visible.
+206,1419,IMG-20251211-WA0030_jpg.rf.07615e62e37d2ab2809262a090b34612.jpg,0.2592,Potholes,UNCERTAIN,UNCERTAIN,"Long irregular damaged region may contain a fissure, but a crack is not clearly distinguishable."
+207,452,199_jpg.rf.184d607feb9115fa34633ebe8bdf484b.jpg,0.2592,Potholes,NO,NO,Several isolated pothole-like defects; no definite crack line is visible.
+208,309,239_jpg.rf.6a5f88a19fa8e66091ad909d7ec639e1.jpg,0.258,Potholes,UNCERTAIN,UNCERTAIN,Irregular rough patch with branching-looking edges; cannot confidently separate cracking from surface damage.
+209,899,IMG_20260501_203345_jpg.rf.28d38279a3d5877a56eeaf5e475e4ce6.jpg,0.2578,Potholes,NO,NO,Outlined small defects appear to be potholes; no clear crack is visible.
+210,2478,WhatsApp-Image-2026-02-15-at-12-06-12-PM-2-_jpeg.rf.e58647a1f6184904cfbe08ac8f3f6b7c.jpg,0.2566,Potholes,NO,NO,Rounded isolated pothole-like defect; no distinct crack is visible.

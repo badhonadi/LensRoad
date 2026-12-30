@@ -1,0 +1,31 @@
+Rank,Image_ID,Filename,Crack_Probability,Existing_Annotations,Crack_Actually_Present,Missing_Crack_Annotation,Reviewer_Notes
+421,2967,IMG_20260501_171020_jpg.rf.fc5418429501b675b6a1891371c13cdc.jpg,0.166,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,The long outlined surface feature may be a narrow crack or a damaged patch; its internal texture is not clear enough to confirm.
+422,2856,5_jpg.rf.b72d9f95b0a7e5dbb8688964473f3a19.jpg,0.1656,Potholes,NO,NO,"The outlined area is a broad irregular damaged section, not a clearly visible narrow crack."
+423,2748,IMG-20251211-WA0060_jpg.rf.b3484a3223b0fb2486636fb9a7ff26ec.jpg,0.1652,Damaged_Asphalt,NO,NO,The outlined region is a localized surface patch with no distinct crack line visible.
+424,1112,1-_jpg.rf.87967af7402c1b67715db9e652903b59.jpg,0.165,Water_Filled_Potholes,NO,NO,The outlined marks are water-filled pothole-like defects; no separate crack is clearly visible.
+425,1933,1-_jpg.rf.da503c860b9cadc8b07f8944dec51f8a.jpg,0.1646,Water_Filled_Potholes,NO,NO,The outlined marks are water-filled pothole-like defects; no separate crack is clearly visible.
+426,2358,IMG-20251121-WA0182_jpg.rf.1e2a9ac5c6c4a9691a545a4a7edf1e85.jpg,0.1645,Damaged_Asphalt,NO,NO,The outlined areas are isolated rough depressions or damaged patches rather than clear linear cracks.
+427,527,12_jpg.rf.90c0989f999d0abf31bd92322783f0e3.jpg,0.1644,Damaged_Asphalt,NO,NO,"The outlined region is a broad, rounded damaged patch; no distinct crack line is visible."
+428,2976,95_jpg.rf.766e82ff931c4a78d619bff91dac7eb9.jpg,0.1642,"Damaged_Asphalt, Potholes",UNCERTAIN,UNCERTAIN,The outlined shapes have sharp angular boundaries that may be patch edges or surface damage; a true crack cannot be confirmed.
+429,1316,5_jpg.rf.54fcd0a1b920f4e9f31b4fe47c03cb2e.jpg,0.1638,Potholes,NO,NO,"The outlined area is an isolated pothole or surface depression, not a visible crack."
+430,807,Copy-of-1756039688557_jpg.rf.1e2850a7d04990d6d71972d127cc0be7.jpg,0.1636,Potholes,UNCERTAIN,UNCERTAIN,"A narrow dark line is outlined within a rectangular cover or patch; it may be a seam or crack, but the image is too unclear to decide."
+431,2287,IMG-20251211-WA0015_jpg.rf.61db5be483721b6f897552699b52fd9c.jpg,0.1636,Potholes,NO,NO,"The outlined feature is a broad pothole-like damaged area with broken surface texture, not a distinct crack."
+432,514,46_jpg.rf.7746a5421b9b5cbbbd0af55ad9ecf5e4.jpg,0.163,Potholes,NO,NO,The outlined regions are isolated pothole-like patches; no clear linear fissure is visible.
+433,1024,IMG-20251121-WA0117_jpg.rf.b77e673783530ae6c4716824509b5ebd.jpg,0.1628,"Damaged_Asphalt, Potholes",UNCERTAIN,UNCERTAIN,"The upper narrow mark could be a crack, while the larger lower region appears to be surface damage; the image does not establish a definite crack."
+434,3040,IMG_20250928_081907_jpg.rf.5bfb84ab53b7abea64501a727157ea6b.jpg,0.1625,Water_Filled_Potholes,NO,NO,"The outlined areas appear to be pothole or water-filled surface defects, not clear cracks."
+435,2834,Copy-of-IMG_6998_JPG.rf.688ef272c51aeff94e09d146774c4633.jpg,0.1623,Potholes,NO,NO,The outlined region is a localized pothole-like depression with irregular edges; no distinct crack is visible.
+436,393,IMG-20251211-WA0155_jpg.rf.b85210837aac4980d0284d2edc237da6.jpg,0.1614,Damaged_Asphalt,YES,YES,"A continuous, narrow, irregular fissure is clearly visible across the asphalt within the long outlined region; the existing label is only Damaged_Asphalt."
+437,1899,244_jpg.rf.4135162cc64911d912b2b0726b0d6491.jpg,0.1613,Potholes,NO,NO,The outlined feature is a localized pothole or damaged patch near the road edge; no distinct crack is visible.
+438,988,97_jpg.rf.1b4259fe49b7881b8272206b63335352.jpg,0.1601,Potholes,NO,NO,The small outlined mark is an isolated surface defect; no clear crack line can be identified.
+439,678,IMG_20260501_171913_jpg.rf.bbe0629530dba4dc14c9a48e164449dd.jpg,0.16,Water_Filled_Potholes,NO,NO,The outlined dark region is a water-filled pothole; no separate crack is visible.
+440,2,IMG-20251211-WA0104_jpg.rf.1488fb6b6098a8ed880cae4f9829eaa6.jpg,0.1599,Water_Filled_Potholes,NO,NO,"The two outlined areas are localized water-filled pothole-like defects, not clear cracks."
+441,2541,Copy-of-n12_jpg.rf.404c1a9fe0c9f1f102e579d2e6e83ec8.jpg,0.1599,Potholes,NO,NO,The outlined connected dark areas appear to be potholes or broken pavement patches rather than a narrow crack.
+442,1577,5_jpg.rf.62a18be6623f9ba3cf29dc099b78a46e.jpg,0.1597,Water_Filled_Potholes,NO,NO,The outlined feature is a water-filled pothole or patch; no distinct crack is visible.
+443,2899,IMG-20251121-WA0168_jpg.rf.bc4c3e0243cce2fe50eebd95603dc637.jpg,0.1597,Potholes,NO,NO,"The outlined polygon marks a broad surface patch or depression, not a clearly visible crack."
+444,2710,86_jpg.rf.7589cef23739c1e138e6bb0d49de0cef.jpg,0.1595,Damaged_Asphalt,NO,NO,The outlined oval region is a broad damaged patch with no distinct linear fissure.
+445,2029,231_jpg.rf.275c84117473493bf9fb7c4111e208a9.jpg,0.1591,"Damaged_Asphalt, Potholes",NO,NO,The outlined areas are isolated surface defects or pothole-like patches; no clear crack is visible.
+446,762,27_jpg.rf.b01d59e560055200ea9a13cc77c768da.jpg,0.1589,Damaged_Asphalt,UNCERTAIN,UNCERTAIN,The two small outlined marks include one elongated feature that could be a crack or a narrow surface defect; the image is not clear enough to confirm.
+447,2060,124_jpg.rf.9b02748355a887070fa696857cbb9d6b.jpg,0.1584,Potholes,NO,NO,The outlined area is a localized pothole-like patch on the road shoulder; no distinct crack is visible.
+448,722,87_jpg.rf.06059022c3872e10a5b8cdaaca5b72e0.jpg,0.1581,Potholes,NO,NO,The outlined regions are separate pothole-like surface defects; no clear linear crack is visible.
+449,2634,Copy-of-1756039575258_jpg.rf.f56e413486c2380888f69e32a2d22095.jpg,0.1579,Damaged_Asphalt,NO,NO,"The large outlined area is a broad damaged asphalt patch with an irregular perimeter, not a clearly visible crack."
+450,869,IMG-20251121-WA0177_jpg.rf.ddeb81b607d4036f769650c6fae399ad.jpg,0.1576,Water_Filled_Potholes,NO,NO,The outlined region is a water-filled pothole or large surface defect; no definite crack is visible.
