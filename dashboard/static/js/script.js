@@ -83,6 +83,8 @@
   const analyzeBtnText = document.getElementById("analyze-btn-text");
   const replaceImageBtn = document.getElementById("replace-image-btn");
   const removeImageBtn = document.getElementById("remove-image-btn");
+  let compareAllBtn = null;
+  let compareResultsPanel = null;
 
   const resultPanel = document.getElementById("result-panel");
   const resultTimestamp = document.getElementById("result-timestamp");
@@ -115,6 +117,7 @@
     bindHistoryEvents();
     checkSystemHealth();
     renderHistoryViews();
+    bindCompareAllModels();
   }
 
   // =========================================================================
@@ -218,6 +221,152 @@
     });
   }
 
+
+  function bindCompareAllModels() {
+    // Create Compare All Models button
+    compareAllBtn = document.createElement("button");
+    compareAllBtn.type = "button";
+    compareAllBtn.id = "compare-all-btn";
+    compareAllBtn.className = analyzeBtn.className;
+    compareAllBtn.textContent = "Compare All Models";
+    compareAllBtn.disabled = true;
+    compareAllBtn.style.marginTop = "10px";
+
+    analyzeBtn.insertAdjacentElement("afterend", compareAllBtn);
+
+    // Create comparison results panel
+    compareResultsPanel = document.createElement("section");
+    compareResultsPanel.id = "compare-results-panel";
+    compareResultsPanel.className = "hidden";
+    compareResultsPanel.style.marginTop = "24px";
+
+    resultPanel.insertAdjacentElement("afterend", compareResultsPanel);
+
+    compareAllBtn.addEventListener("click", runCompareAllModels);
+  }
+
+  async function runCompareAllModels() {
+    if (!state.selectedFile || state.isPredicting) return;
+
+    clearError();
+    state.isPredicting = true;
+
+    analyzeBtn.disabled = true;
+    compareAllBtn.disabled = true;
+    replaceImageBtn.disabled = true;
+    removeImageBtn.disabled = true;
+
+    compareAllBtn.textContent = "Comparing Models...";
+
+    try {
+      const formData = new FormData();
+      formData.append("image", state.selectedFile);
+
+      const response = await fetch("/api/compare", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || `Server error: ${response.status}`);
+      }
+
+      renderComparisonResults(data);
+
+    } catch (err) {
+      showError(err.message || "Model comparison failed.");
+    } finally {
+      state.isPredicting = false;
+
+      analyzeBtn.disabled = false;
+      compareAllBtn.disabled = !state.selectedFile;
+      replaceImageBtn.disabled = false;
+      removeImageBtn.disabled = false;
+
+      compareAllBtn.textContent = "Compare All Models";
+    }
+  }
+
+  function renderComparisonResults(data) {
+    compareResultsPanel.innerHTML = "";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Model Comparison Results";
+    compareResultsPanel.appendChild(heading);
+
+    const summary = document.createElement("p");
+    summary.textContent =
+      `${data.available_model_count} of ${data.total_model_count} models available`;
+    compareResultsPanel.appendChild(summary);
+
+    data.results.forEach((modelResult) => {
+      const card = document.createElement("div");
+
+      card.style.border = "1px solid #d1d5db";
+      card.style.borderRadius = "12px";
+      card.style.padding = "16px";
+      card.style.marginBottom = "14px";
+
+      const title = document.createElement("h3");
+      title.textContent = modelResult.model;
+      card.appendChild(title);
+
+      const status = document.createElement("p");
+
+      if (modelResult.status === "success") {
+        status.textContent = "Available · Prediction completed";
+        status.style.color = "#15803d";
+      } else {
+        status.textContent = "Coming Soon · Not integrated";
+        status.style.color = "#b45309";
+      }
+
+      card.appendChild(status);
+
+      if (modelResult.status === "success") {
+        const detected = document.createElement("p");
+
+        detected.textContent = modelResult.any_detected
+          ? `Detected: ${modelResult.detected_classes.join(", ")}`
+          : "No damage detected above threshold.";
+
+        card.appendChild(detected);
+
+        modelResult.predictions.forEach((prediction) => {
+          const line = document.createElement("p");
+
+          line.textContent =
+            `${prediction.display_name}: ` +
+            `${prediction.probability_percent.toFixed(2)}% ` +
+            `(${prediction.detected ? "Detected" : "Not detected"})`;
+
+          card.appendChild(line);
+        });
+      } else {
+        const message = document.createElement("p");
+        message.textContent = modelResult.message;
+        card.appendChild(message);
+      }
+
+      compareResultsPanel.appendChild(card);
+    });
+
+    const note = document.createElement("p");
+    note.textContent = data.note;
+    note.style.fontSize = "13px";
+    compareResultsPanel.appendChild(note);
+
+    compareResultsPanel.classList.remove("hidden");
+
+    compareResultsPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
+
   // =========================================================================
   // Error & Validation Helpers
   // =========================================================================
@@ -266,6 +415,10 @@
     stopCameraStream();
     state.selectedFile = file;
 
+    if (compareAllBtn) {
+      compareAllBtn.disabled = false;
+    }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       state.previewDataUrl = event.target.result;
@@ -290,6 +443,15 @@
     previewImage.src = "";
     previewPanel.classList.add("hidden");
     dropZone.classList.remove("hidden");
+
+    if (compareAllBtn) {
+      compareAllBtn.disabled = true;
+    }
+
+    if (compareResultsPanel) {
+      compareResultsPanel.classList.add("hidden");
+      compareResultsPanel.innerHTML = "";
+    }
   }
 
   // =========================================================================
@@ -614,12 +776,12 @@
   function downloadHtmlReport(record) {
     const detectedHtml = record.any_detected
       ? record.predictions
-          .filter((p) => p.detected)
-          .map(
-            (p) =>
-              `<span class="tag">${escapeHtml(p.class_name)} – ${p.probability_percent.toFixed(2)}%</span>`
-          )
-          .join(" ")
+        .filter((p) => p.detected)
+        .map(
+          (p) =>
+            `<span class="tag">${escapeHtml(p.class_name)} – ${p.probability_percent.toFixed(2)}%</span>`
+        )
+        .join(" ")
       : `<p class="muted">No road damage class detected above its threshold.</p>`;
 
     const barsHtml = record.predictions

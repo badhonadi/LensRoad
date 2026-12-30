@@ -20,24 +20,11 @@ DEVICE = torch.device("cpu")
 PROJECT_DIR = Path(__file__).resolve().parent
 
 
-def _resolve_asset_path(relative_path: str) -> Path:
-    """
-    Resolve checkpoint/threshold path from the dashboard directory first,
-    falling back to the sibling ../LensRoad directory if present.
-    """
-    local_path = PROJECT_DIR / relative_path
-    if local_path.exists():
-        return local_path
+# Shared model assets directory
+MODEL_DIR = PROJECT_DIR.parent / "models" / "mobilenetv2"
 
-    sibling_path = PROJECT_DIR.parent / "LensRoad" / relative_path
-    if sibling_path.exists():
-        return sibling_path
-
-    return local_path
-
-
-CHECKPOINT_PATH = _resolve_asset_path("checkpoints/best_mobilenetv2.pth")
-THRESHOLDS_PATH = _resolve_asset_path("checkpoints/best_thresholds.npy")
+CHECKPOINT_PATH = MODEL_DIR / "best_mobilenetv2.pth"
+THRESHOLDS_PATH = MODEL_DIR / "best_thresholds.npy"
 
 # Exact ImageNet normalization used during LensRoad training
 preprocess = transforms.Compose([

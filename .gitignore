@@ -41,6 +41,11 @@ saved_models/
 *.pt
 logs/
 
+# Allow shared trained model assets
+!models/
+!models/mobilenetv2/
+!models/mobilenetv2/*.pth
+
 # Datasets
 dataset/
 dataset_split/
